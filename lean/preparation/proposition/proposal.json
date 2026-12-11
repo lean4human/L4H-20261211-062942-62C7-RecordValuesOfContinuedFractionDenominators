@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, define the rational numbers $t_{n,k}$ by working backward from $k=n$.\n\n$$\nt_{n,n}=n+5,\\qquad\nt_{n,k}=k-\\frac{k+1}{t_{n,k+1}}\\quad(k=n-1,n-2,\\ldots,2).\n$$",
+      "id": "continued-fraction-tail",
+      "lean_fragment": "    let tail :=\n      (List.range (n - 2)).foldr\n        (fun (i : ℕ) (t : ℚ) => ((i : ℚ) + 2) - ((i : ℚ) + 3) / t)\n        ((n : ℚ) + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $1/t_{n,2}$ in lowest terms. This defines OEIS A372763.",
+      "id": "reduced-positive-denominator",
+      "lean_fragment": "    ((1 : ℚ) / tail).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An index $n\\ge 3$ gives a record if $a(j)<a(n)$ for every integer $j$ with $3\\le j<n$.",
+      "id": "strict-record-predicate",
+      "lean_fragment": "    (∃ n : ℕ, 3 ≤ n ∧ a n = r ∧\n      ∀ j : ℕ, 3 ≤ j → j < n → a j < r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An index $n\\ge 3$ gives a record if $a(j)<a(n)$ for every integer $j$ with $3\\le j<n$. McEachen conjectured that the record values, in order of occurrence, are exactly the terms of OEIS A045375 with index $m>2$. This tail consists of the primes greater than $7$ that are congruent to $1$ modulo $6$. The conjecture asserts the following equivalence.\n\n$$\n\\forall r\\in\\mathbb{N},\\quad\n\\bigl(\\exists n\\in\\mathbb{N},\\ n\\ge 3\\ \\land\\ a(n)=r\\ \\land\\\n  \\forall j\\in\\mathbb{N},\\ (3\\le j<n\\implies a(j)<r)\\bigr)\n\\iff\n\\bigl(r>7\\ \\land\\ r\\text{ is prime}\\ \\land\\ r\\equiv 1\\pmod{6}\\bigr).\n$$",
+      "id": "two-way-record-classification",
+      "lean_fragment": "  ∀ r : ℕ,\n    (∃ n : ℕ, 3 ≤ n ∧ a n = r ∧\n      ∀ j : ℕ, 3 ≤ j → j < n → a j < r) ↔\n    7 < r ∧ Nat.Prime r ∧ r % 6 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de4759f092933353e955939c11f71744d8ba572c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement spells out the continued fraction, the strict comparison against every earlier index, and both directions of the proposed classification.",
+      "credit": "Bill McEachen proposed the record value conjecture in his comment of August 3, 2024. Mohammed Bouras authored the entry and supplied the continued fraction definition.",
+      "motivation": "McEachen asked whether the terms that strictly exceed every earlier denominator, in their order of occurrence, are exactly the primes above seven that leave remainder one on division by six.",
+      "statement": "An index $n\\ge 3$ gives a record if $a(j)<a(n)$ for every integer $j$ with $3\\le j<n$. McEachen conjectured that the record values, in order of occurrence, are exactly the terms of OEIS A045375 with index $m>2$. This tail consists of the primes greater than $7$ that are congruent to $1$ modulo $6$. The conjecture asserts the following equivalence.\n\n$$\n\\forall r\\in\\mathbb{N},\\quad\n\\bigl(\\exists n\\in\\mathbb{N},\\ n\\ge 3\\ \\land\\ a(n)=r\\ \\land\\\n  \\forall j\\in\\mathbb{N},\\ (3\\le j<n\\implies a(j)<r)\\bigr)\n\\iff\n\\bigl(r>7\\ \\land\\ r\\text{ is prime}\\ \\land\\ r\\equiv 1\\pmod{6}\\bigr).\n$$",
+      "title": "McEachen’s conjecture on the record values of OEIS A372763"
+    },
+    "zh": {
+      "contribution": "形式化明确给出逐层求值、取最简正分母和严格纪录的条件，并分别保留纪录值刻画的两个方向。",
+      "credit": "比尔·麦克伊琴于二〇二四年八月三日提出纪录值猜想。穆罕默德·布拉斯撰写数列条目，并给出连分数定义。",
+      "motivation": "麦克伊琴问，连分数最简分母中严格超过此前每一项的纪录值，按出现顺序排列，是否恰好列出所有大于七且除以六余一的素数。",
+      "statement": "若每个满足 $3\\le j<n$ 的整数 $j$ 都有 $a(j)<a(n)$，则称下标 $n\\ge 3$ 处的 $a(n)$ 为纪录值。麦克伊琴猜想，把这些纪录值按出现顺序排列，恰好得到整数数列在线百科全书 A045375 中下标 $m>2$ 的各项。该尾段由所有大于 $7$ 且模 $6$ 余 $1$ 的素数组成。猜想断言下列等价关系。\n\n$$\n\\forall r\\in\\mathbb{N},\\quad\n\\bigl(\\exists n\\in\\mathbb{N},\\ n\\ge 3\\ \\land\\ a(n)=r\\ \\land\\\n  \\forall j\\in\\mathbb{N},\\ (3\\le j<n\\implies a(j)<r)\\bigr)\n\\iff\n\\bigl(r>7\\ \\land\\ \\operatorname{Prime}(r)\\ \\land\\ r\\equiv 1\\pmod{6}\\bigr).\n$$",
+      "title": "麦克伊琴关于整数数列在线百科全书 A372763 纪录值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062942-62C7-RecordValuesOfContinuedFractionDenominators",
+  "review_scope": {
+    "boundary_cases": "The first eligible index is a record because it has an empty earlier interval. Equality with an earlier value fails the strict record condition.",
+    "correspondence": {
+      "conclusion": "The frozen statement requires both that every record has the specified prime properties and that every natural number with those properties occurs as a record.",
+      "correspondence": "The official offset and indexed table confirm that the linked sequence starts with two, seven and thirteen at indices one, two and three. Strict record values and the prime tail are both increasing, so equality of their value sets gives equality in order of occurrence.",
+      "definitions": "Evaluate the continued fraction from its innermost tail and use the positive denominator after reduction. A record strictly exceeds every earlier term in the sequence.",
+      "hypotheses": "The sequence starts at index three. The conjecture places no external hypotheses on the natural number being classified.",
+      "reviewer": "site-review-DgDSR3NDiPTg71KKc_ycAw2Ud5evrMcmohDg3KfQWqo",
+      "scope": "The source is McEachen’s record value conjecture. Bouras’s conjectures on all terms and on unique prime occurrence are distinct statements in the same entry.",
+      "source_statement": "Bill McEachen asks in the comments of the Bouras sequence entry whether the record values match the terms of the linked prime sequence with indices strictly greater than two."
+    },
+    "dependencies": "The target uses the rational denominator convention and natural prime and remainder operations, with no premise from an earlier conjecture.",
+    "domains": "The candidate value and the current and earlier indices are natural numbers. Intermediate tails and the reciprocal are rational numbers. Each index used as a sequence term is at least three.",
+    "nonvacuity": "The source starts with the denominator thirteen at index three. This is a concrete record. The frozen assertion also requires witnesses for every prime above seven in the stated residue class.",
+    "preparer": "site-publication-de4759f092933353e955939c11f71744d8ba572c",
+    "reviewer": "site-review-DgDSR3NDiPTg71KKc_ycAw2Ud5evrMcmohDg3KfQWqo",
+    "source_sha256": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003",
+    "target_digest": "142cfde7a9081d0fc57dfafb651a0f53a9589dabd0f173f74099a1462747e889"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bill McEachen"
+    ],
+    "locator": "Comments, Bill McEachen’s conjecture of August 3, 2024. The sequence is defined in Name and Offset.",
+    "path": "README.md",
+    "prior_credit": "Bill McEachen proposed the record value conjecture in his comment of August 3, 2024. Mohammed Bouras defined the continued fraction denominator sequence in the same entry.",
+    "revision": "de4759f092933353e955939c11f71744d8ba572c",
+    "sha256": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003"
+  },
+  "source_digest": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003",
+  "sources": {
+    "README.md": {
+      "sha256": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ :=\n    let tail :=\n      (List.range (n - 2)).foldr\n        (fun (i : ℕ) (t : ℚ) => ((i : ℚ) + 2) - ((i : ℚ) + 3) / t)\n        ((n : ℚ) + 5)\n    ((1 : ℚ) / tail).den\n  ∀ r : ℕ,\n    (∃ n : ℕ, 3 ≤ n ∧ a n = r ∧\n      ∀ j : ℕ, 3 ≤ j → j < n → a j < r) ↔\n    7 < r ∧ Nat.Prime r ∧ r % 6 = 1\n",
+    "state": "preparing",
+    "target_digest": "142cfde7a9081d0fc57dfafb651a0f53a9589dabd0f173f74099a1462747e889"
+  },
+  "target_id": "proposition"
+}

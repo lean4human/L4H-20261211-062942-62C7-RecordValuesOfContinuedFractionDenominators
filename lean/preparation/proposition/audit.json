@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index three the fold has one step and uses the terminal value eight at level three, yielding thirteen eighths at level two.",
+      "clause": "continued-fraction-tail",
+      "conclusion": "At each step the level is reduced by the next integer divided by the previously computed rational tail.",
+      "definitions": "The right fold evaluates each inner tail before the level that divides by it.",
+      "dependencies": "The fraction uses rational division, a finite natural number range, and a right fold.",
+      "hypotheses": "Eligible indices are at least three, so the fold always includes the level two.",
+      "nonvacuity": "The tails are positive. The recurrence has a comparison solution equal to the level minus one minus the reciprocal of the level minus one. The terminal value exceeds it and descending evaluation preserves the strict inequality.",
+      "quantifiers": "The fraction is computed at each eligible natural index using its own terminal tail and every level down to two.",
+      "scope_and_credit": "The nested fraction and its starting index are Bouras’s definition in the Name and Offset sections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the reciprocal is eight thirteenths, so the first denominator is thirteen as listed by the source.",
+      "clause": "reduced-positive-denominator",
+      "conclusion": "The Lean expression returns the denominator of the complete fraction after reciprocation.",
+      "definitions": "The denominator of the normalized rational number represents the positive lowest terms denominator.",
+      "dependencies": "Mathlib provides normalized rationals with positive denominators. The target needs no formula about prime occurrences.",
+      "hypotheses": "The denominator is taken after the whole reciprocal is formed, with no primality assumption.",
+      "nonvacuity": "Positivity of all used tails ensures that the rational reciprocal has its usual meaning at every eligible index.",
+      "quantifiers": "At each eligible index the target first computes the reciprocal and then takes its denominator, using the same rule for all indices.",
+      "scope_and_credit": "Bouras supplied the denominator sequence used by McEachen in the record value conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial index the earlier interval is empty. Any occurrence tied with an earlier value fails the strict comparison.",
+      "clause": "strict-record-predicate",
+      "conclusion": "The witness term equals the proposed record value and every earlier eligible value is strictly smaller.",
+      "definitions": "A record strictly exceeds the terms indexed from the initial index to just before the witness index.",
+      "dependencies": "The predicate uses the defined denominator sequence and natural number order.",
+      "hypotheses": "The current index is at least three. The comparison applies to earlier indices starting at three.",
+      "nonvacuity": "The value thirteen at index three is a record. At each subsequent index there is at least one earlier term to compare.",
+      "quantifiers": "For a natural record value there must be an eligible index attaining it and a comparison against every earlier eligible index.",
+      "scope_and_credit": "This predicate expands the record value terminology used in McEachen’s comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index restriction omits two at position one and seven at position two. The tail starts with thirteen at position three, which is also the first record of the denominator sequence.",
+      "clause": "two-way-record-classification",
+      "conclusion": "The equivalence requires every record to meet the arithmetic conditions and every qualifying prime to occur as a record. Both lists strictly increase, so these directions preserve the conjectured order of occurrence.",
+      "definitions": "The linked sequence lists primes leaving remainder one or two on division by six in increasing order. Its official offset and table place two and seven at the first two indices, one and two.",
+      "dependencies": "Lean uses the record predicate, natural primality and natural remainders. The source translation uses the linked prime sequence’s official Name and Offset sections together with its indexed table.",
+      "hypotheses": "Primality is part of the right side of the equivalence. The candidate value has no external hypotheses.",
+      "nonvacuity": "Thirteen satisfies the arithmetic conditions and occurs as the initial record. This datum checks the intended boundary.",
+      "quantifiers": "The equivalence quantifies over all natural values. The record side quantifies over a witness and every earlier eligible index.",
+      "scope_and_credit": "McEachen proposed this classification of records. The two conjectures attributed to Bouras make distinct assertions about the same denominator sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfad1e87398212c8e77dff371d9c152ce6542d47494709622d139b67ed47ad9d",
+  "repository": "lean4human/L4H-20261211-062942-62C7-RecordValuesOfContinuedFractionDenominators",
+  "reviewer_operation": "site-review-DgDSR3NDiPTg71KKc_ycAw2Ud5evrMcmohDg3KfQWqo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "McEachen’s comment in the Bouras entry matches the frozen statement in full. The Name and Offset sections give the rational continued fraction and its starting index of three. The frozen statement takes the positive denominator after reduction and compares each record strictly with every earlier eligible term. The linked prime sequence’s official Offset gives first index one. Its table places two, seven and thirteen at indices one, two and three. Its Name specifies primes leaving remainder one or two on division by six. Two is the only prime in the latter class and seven is the first in the former. The terms at indices strictly above two are precisely the primes above seven with remainder one, listed in increasing order. The frozen equivalence says that every record has this arithmetic description and every prime with this description occurs as a record. Each later record exceeds each earlier record, so equality of the value sets preserves the original order.",
+  "source_digest": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003",
+  "target_id": "proposition"
+}

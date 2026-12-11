@@ -24,6 +24,30 @@
           "value": "猜想刻画连分数最简分母数列的所有严格纪录值，并断言指定素数数列尾段的每一项都达到过纪录。"
         }
       },
+      "review": {
+        "boundary_cases": "The first eligible index is a record because it has an empty earlier interval. Equality with an earlier value fails the strict record condition.",
+        "correspondence": {
+          "conclusion": "The frozen statement requires both that every record has the specified prime properties and that every natural number with those properties occurs as a record.",
+          "correspondence": "The official offset and indexed table confirm that the linked sequence starts with two, seven and thirteen at indices one, two and three. Strict record values and the prime tail are both increasing, so equality of their value sets gives equality in order of occurrence.",
+          "definitions": "Evaluate the continued fraction from its innermost tail and use the positive denominator after reduction. A record strictly exceeds every earlier term in the sequence.",
+          "hypotheses": "The sequence starts at index three. The conjecture places no external hypotheses on the natural number being classified.",
+          "reviewer": "site-review-DgDSR3NDiPTg71KKc_ycAw2Ud5evrMcmohDg3KfQWqo",
+          "scope": "The source is McEachen’s record value conjecture. Bouras’s conjectures on all terms and on unique prime occurrence are distinct statements in the same entry.",
+          "source_statement": "Bill McEachen asks in the comments of the Bouras sequence entry whether the record values match the terms of the linked prime sequence with indices strictly greater than two."
+        },
+        "dependencies": "The target uses the rational denominator convention and natural prime and remainder operations, with no premise from an earlier conjecture.",
+        "domains": "The candidate value and the current and earlier indices are natural numbers. Intermediate tails and the reciprocal are rational numbers. Each index used as a sequence term is at least three.",
+        "evidence": {
+          "audit_sha256": "95c792d7ba832453813213f4c3cc3f12ddef698ff62f8c4028eeb79a6b3160ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfad1e87398212c8e77dff371d9c152ce6542d47494709622d139b67ed47ad9d"
+        },
+        "nonvacuity": "The source starts with the denominator thirteen at index three. This is a concrete record. The frozen assertion also requires witnesses for every prime above seven in the stated residue class.",
+        "preparer": "site-publication-de4759f092933353e955939c11f71744d8ba572c",
+        "reviewer": "site-review-DgDSR3NDiPTg71KKc_ycAw2Ud5evrMcmohDg3KfQWqo",
+        "source_sha256": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003",
+        "target_digest": "142cfde7a9081d0fc57dfafb651a0f53a9589dabd0f173f74099a1462747e889"
+      },
       "source": {
         "authors": [
           "Bill McEachen"
@@ -34,7 +58,7 @@
         "revision": "de4759f092933353e955939c11f71744d8ba572c",
         "sha256": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "142cfde7a9081d0fc57dfafb651a0f53a9589dabd0f173f74099a1462747e889"
     }
   }
