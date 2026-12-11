@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062942-62C7-RecordValuesOfContinuedFractionDenominators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "An index $n\\ge 3$ gives a record if $a(j)<a(n)$ for every integer $j$ with $3\\le j<n$. McEachen conjectured that the record values, in order of occurrence, are exactly the terms of OEIS A045375 with index $m>2$. This tail consists of the primes greater than $7$ that are congruent to $1$ modulo $6$. The conjecture asserts the following equivalence.\n\n$$\n\\forall r\\in\\mathbb{N},\\quad\n\\bigl(\\exists n\\in\\mathbb{N},\\ n\\ge 3\\ \\land\\ a(n)=r\\ \\land\\\n  \\forall j\\in\\mathbb{N},\\ (3\\le j<n\\implies a(j)<r)\\bigr)\n\\iff\n\\bigl(r>7\\ \\land\\ r\\text{ is prime}\\ \\land\\ r\\equiv 1\\pmod{6}\\bigr).\n$$",
+          "title": "McEachen’s conjecture on the record values of OEIS A372763",
+          "value": "The conjecture identifies all strict record values of the reduced denominators and asks whether they exhaust the specified tail of a prime sequence."
+        },
+        "zh": {
+          "statement": "若每个满足 $3\\le j<n$ 的整数 $j$ 都有 $a(j)<a(n)$，则称下标 $n\\ge 3$ 处的 $a(n)$ 为纪录值。麦克伊琴猜想，把这些纪录值按出现顺序排列，恰好得到整数数列在线百科全书 A045375 中下标 $m>2$ 的各项。该尾段由所有大于 $7$ 且模 $6$ 余 $1$ 的素数组成。猜想断言下列等价关系。\n\n$$\n\\forall r\\in\\mathbb{N},\\quad\n\\bigl(\\exists n\\in\\mathbb{N},\\ n\\ge 3\\ \\land\\ a(n)=r\\ \\land\\\n  \\forall j\\in\\mathbb{N},\\ (3\\le j<n\\implies a(j)<r)\\bigr)\n\\iff\n\\bigl(r>7\\ \\land\\ \\operatorname{Prime}(r)\\ \\land\\ r\\equiv 1\\pmod{6}\\bigr).\n$$",
+          "title": "麦克伊琴关于整数数列在线百科全书 A372763 纪录值的猜想",
+          "value": "猜想刻画连分数最简分母数列的所有严格纪录值，并断言指定素数数列尾段的每一项都达到过纪录。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bill McEachen"
+        ],
+        "locator": "Comments, Bill McEachen’s conjecture of August 3, 2024. The sequence is defined in Name and Offset.",
+        "path": "README.md",
+        "prior_credit": "Bill McEachen proposed the record value conjecture in his comment of August 3, 2024. Mohammed Bouras defined the continued fraction denominator sequence in the same entry.",
+        "revision": "de4759f092933353e955939c11f71744d8ba572c",
+        "sha256": "5a490ca4eeecdbf0c2c02f14d41fa14da2ab7dd7c9a1cd381badaaf9427bc003"
+      },
+      "state": "preparing",
+      "target_digest": "142cfde7a9081d0fc57dfafb651a0f53a9589dabd0f173f74099a1462747e889"
+    }
+  }
 }
